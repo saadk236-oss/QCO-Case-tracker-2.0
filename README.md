@@ -1,16 +1,49 @@
-# React + Vite
+# LexTax ERP
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React + Vite dashboard for legal and tax case management, built with Tailwind CSS.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Case management dashboard with litigation, refunds, compliance, billing, and team views
+- Search and filtering across cases and clients
+- Modal-driven workflows for entry creation, service assignment, event logging, compliance billing, and settlement
+- Reusable UI components for status badges, case cards, billing tables, and timelines
+- Local demo data seed / rollback support for rapid testing
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Open http://localhost:5173 to view the app.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Production build
+
+```bash
+npm run build
+```
+
+## GitHub Actions CI
+
+This repo includes a CI workflow at `.github/workflows/ci.yml` that:
+
+- installs dependencies with `npm ci`
+- runs `npm run lint`
+- runs `npm run build`
+
+## Project structure
+
+- `src/App.jsx` — top-level app entry
+- `src/hooks/useAppState.jsx` — app state and domain logic
+- `src/hooks/useModalManager.jsx` — modal visibility and behavior
+- `src/components/Layout/AppShell.jsx` — page shell and route rendering
+- `src/components/Views/` — page views for each app section
+- `src/components/Modals/` — modal dialog components
+- `src/components/ui/` — reusable widget components
+- `src/data/initialState.js` — seeded application data
+
+## Notes
+
+This project is currently a frontend prototype with client-side state. For a full-stack implementation, you can add an API backend and a database layer later.
